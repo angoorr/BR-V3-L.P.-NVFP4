@@ -12,7 +12,7 @@ def read(relative):
 workflow_path=ROOT/"workflows"/WORKFLOW_NAME
 raw=workflow_path.read_bytes()
 audit=read("manifest/graph-audit.json")[Path(WORKFLOW_NAME).stem]
-expected_sha256="c7e3f643ee99177a3c53a2e7adb963d1f86bfc7940b4d78e62d437d519e80c89"
+expected_sha256="e51efead9ea12d3940d97c1c8e72dc76d35385937008b3b4f37c14742bfe4ad2"
 actual_sha256=hashlib.sha256(raw).hexdigest()
 if actual_sha256 != expected_sha256 or audit["sha256"] != expected_sha256:
     raise SystemExit(f"Workflow SHA-256 mismatch for workflows/{WORKFLOW_NAME}. "
@@ -36,7 +36,7 @@ fingerprint={(g.get("name","root"),n["id"],n["type"],n["mode"]) for g in scopes 
 nodes=read("manifest/nodes.json")
 assert fingerprint=={(n["scope"],n["id"],n["type"],n["mode"]) for n in nodes}
 assets=read("manifest/assets.lock.json")
-assert len(assets)==len({a["destination"] for a in assets})==28
+assert len(assets)==len({a["destination"] for a in assets})==29
 prohibited={"breast_size_v2_krea2_loraholic.safetensors","ass_v2_krea2_loraholic.safetensors","k41ajnkv2_000002750.safetensors"}
 assert all(x.encode() not in raw for x in prohibited)
 for a in assets:
@@ -107,10 +107,13 @@ helper = next(a for a in assets if a["id"] == "helper_slider")
 assert helper["urls"] == ["https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/3b30e6db601bc20d9d359c83868fef753cb47e45/nsfw_helper_slider_loraholic.safetensors"]
 assert helper["destination"] == "loras/nsfw_helper_slider_loraholic.safetensors" and helper["nodes"] == [17]
 assert helper["bytes"] == 14345576 and helper["sha256"] == "0278852130a587a6001a904a890474e3b5c04fcd715c0be62870d2eb2b2279c9"
-assert {"useful", "instagram"}.isdisjoint(a["id"] for a in assets)
-assert all(x not in raw for x in (b"Verite_realism.safetensors", b"instagram_aesthetic_krea2.safetensors"))
+assert "instagram" not in {a["id"] for a in assets}
+assert b"instagram_aesthetic_krea2.safetensors" not in raw
+verite = next(a for a in assets if a["id"] == "useful")
+assert verite["urls"][0] == "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/f9e31f442ab50ac2861191a26b0714b9a23319d0/Verite_realism.safetensors"
+assert verite["bytes"] == 457111960 and verite["sha256"] == "e947ebc07ee627796196b6dc551326c387ca81af173a5df72a789f135cd21f0b"
 expected_added = {"detailer": "Detailer-KREA2.safetensors", "helper_slider": "nsfw_helper_slider_loraholic.safetensors",
-                  "snof": "snofs_krea_v1_6.safetensors"}
+                  "snof": "snofs_krea_v1_6.safetensors", "useful": "Verite_realism.safetensors"}
 for asset_id, filename in expected_added.items():
     row = next(a for a in assets if a["id"] == asset_id)
     assert row["destination"] == f"loras/{filename}"

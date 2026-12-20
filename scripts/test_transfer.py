@@ -515,8 +515,8 @@ class Scheduling(unittest.IsolatedAsyncioTestCase):
         lock = Path(__file__).resolve().parents[1] / "manifest/assets.lock.json"
         assets = json.loads(lock.read_bytes())
         counts = {a["id"]:m.planned_range_count(a,a["bytes"],None) for a in assets}
-        self.assertEqual(len(counts), 28)
-        self.assertEqual(sum(counts.values()), 82)
+        self.assertEqual(len(counts), 29)
+        self.assertEqual(sum(counts.values()), 86)
         self.assertEqual({key: counts[key] for key in m.CHARACTER_TIER_ASSETS},
                          {"detailed_emotions": 1, "krea2_nud3": 1})
         self.assertEqual(m.DEFAULT_ASSET_IDS, {"turbo", "kclip", "wan", "smartphone_slider"})
@@ -524,7 +524,7 @@ class Scheduling(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([counts[k] for k in ("beyond", "gguf")], [6, 12])
         self.assertEqual([counts[k] for k in ("wan", "depthlora", "mmproj")], [3, 2, 5])
         self.assertEqual([counts[k] for k in ("detailer", "flyaways", "depth")], [1, 1, 3])
-        self.assertEqual([counts[k] for k in ("helper_slider", "snof")], [1, 6])
+        self.assertEqual([counts[k] for k in ("helper_slider", "snof", "useful")], [1, 6, 4])
         self.assertIn("helper_slider", m.EARLY_OPTIONAL_ASSETS)
         gguf = next(a for a in assets if a["id"] == "gguf")
         self.assertEqual(m.planned_range_count(gguf, gguf["bytes"], "8"), 8)
@@ -532,13 +532,13 @@ class Scheduling(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(m.planned_range_count(character, 457_112_024, None), 2)
         self.assertEqual(m.planned_range_count(character, 2_000_000_000, None), 2)
 
-    async def test_all_84_ranges_fit_real_96_connection_connector(self):
+    async def test_all_88_ranges_fit_real_96_connection_connector(self):
         lock = Path(__file__).resolve().parents[1] / "manifest/assets.lock.json"
         assets = json.loads(lock.read_bytes())
         counts = {a["id"]:m.planned_range_count(a,a["bytes"],None) for a in assets}
         counts["mila"] = 2
         total = sum(counts.values())
-        self.assertEqual(total, 84)
+        self.assertEqual(total, 88)
         scheduler = m.RangeScheduler(96, m.PRIORITY_ASSETS, grace=0, secondary={"beyond"})
         received = 0
         all_arrived = asyncio.Event()

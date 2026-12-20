@@ -3620,12 +3620,6 @@
           "strength": 1,
           "strengthTwo": null
         },
-        {
-          "on": false,
-          "lora": "Verite_realism.safetensors",
-          "strength": 1,
-          "strengthTwo": null
-        },
         {},
         ""
       ],

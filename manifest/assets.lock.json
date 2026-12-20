@@ -670,30 +670,20 @@
     ]
   },
   {
-    "id": "useful",
-    "destination": "loras/Verite_realism.safetensors",
-    "bytes": 457111960,
-    "sha256": "e947ebc07ee627796196b6dc551326c387ca81af173a5df72a789f135cd21f0b",
+    "id": "candid_snap_v2",
+    "destination": "loras/candid_snap_krea2_v2.safetensors",
+    "bytes": 234702976,
+    "sha256": "cca51103c5183ecf229df990aad7f4031c63990d1a271e5f774bee53c56f172e",
     "urls": [
-      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/f9e31f442ab50ac2861191a26b0714b9a23319d0/Verite_realism.safetensors",
-      "https://huggingface.co/f23gg/Krea-2-NSFW-V5/resolve/45263ccb4d3072f48746811edbf7a94faa3ca839/Verite_realism.safetensors",
-      "https://civitai.red/api/download/models/3431552?fileId=3327545",
-      "https://civitai.com/api/download/models/3431552?fileId=3327545"
-    ],
-    "identity_source": "https://civitai.com/api/v1/model-versions/3431552",
-    "nodes": [
-      17
+      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors"
     ],
     "anonymous_urls": [
-      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/f9e31f442ab50ac2861191a26b0714b9a23319d0/Verite_realism.safetensors",
-      "https://huggingface.co/f23gg/Krea-2-NSFW-V5/resolve/45263ccb4d3072f48746811edbf7a94faa3ca839/Verite_realism.safetensors"
+      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors"
     ],
     "verified_mirror_primary": true,
-    "mirror_identity_source": "https://huggingface.co/api/models/angoorr/LoRA-Stack-Krea2/tree/f9e31f442ab50ac2861191a26b0714b9a23319d0?expand=true",
-    "probe": {
-      "status": 206,
-      "content_range": "bytes 1-1/457111960",
-      "exact": true
-    }
+    "identity_source": "https://huggingface.co/angoorr/LoRA-Stack-Krea2/blob/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors",
+    "nodes": [
+      17
+    ]
   }
 ]

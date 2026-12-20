@@ -3598,13 +3598,7 @@
         },
         {
           "on": false,
-          "lora": "Verite_realism.safetensors",
-          "strength": 1,
-          "strengthTwo": null
-        },
-        {
-          "on": false,
-          "lora": "instagram_aesthetic_krea2.safetensors",
+          "lora": "nsfw_helper_slider_loraholic.safetensors",
           "strength": 1,
           "strengthTwo": null
         },

@@ -12,7 +12,7 @@ def read(relative):
 workflow_path=ROOT/"workflows"/WORKFLOW_NAME
 raw=workflow_path.read_bytes()
 audit=read("manifest/graph-audit.json")[Path(WORKFLOW_NAME).stem]
-expected_sha256="e5acb0adc5665e74b26d1c552666e62bd124f17ce117ca2dc392fd79be10fcb8"
+expected_sha256="c7e3f643ee99177a3c53a2e7adb963d1f86bfc7940b4d78e62d437d519e80c89"
 actual_sha256=hashlib.sha256(raw).hexdigest()
 if actual_sha256 != expected_sha256 or audit["sha256"] != expected_sha256:
     raise SystemExit(f"Workflow SHA-256 mismatch for workflows/{WORKFLOW_NAME}. "
@@ -36,7 +36,7 @@ fingerprint={(g.get("name","root"),n["id"],n["type"],n["mode"]) for g in scopes 
 nodes=read("manifest/nodes.json")
 assert fingerprint=={(n["scope"],n["id"],n["type"],n["mode"]) for n in nodes}
 assets=read("manifest/assets.lock.json")
-assert len(assets)==len({a["destination"] for a in assets})==29
+assert len(assets)==len({a["destination"] for a in assets})==28
 prohibited={"breast_size_v2_krea2_loraholic.safetensors","ass_v2_krea2_loraholic.safetensors","k41ajnkv2_000002750.safetensors"}
 assert all(x.encode() not in raw for x in prohibited)
 for a in assets:
@@ -46,12 +46,10 @@ for a in assets:
     assert all(u.startswith("https://") for u in a["urls"])
     assert a["nodes"] and set(a["nodes"])<={entry["id"] for entry in nodes}
 mirror_files = {
-    "useful": "Verite_realism.safetensors",
     "textfusion": "Capitan01R_Krea2_TextFusion_Refusal_Reduction_v2_FullRank.safetensors",
     "detailed_emotions": "Emotions%20V1.safetensors",
     "flyaways": "SchmusRealism_Flyaways.safetensors",
     "detailer": "Detailer-KREA2%20%281%29.safetensors",
-    "instagram": "instagram_aesthetic_krea2.safetensors",
     "snof": "snofs_krea_v1_6%20%281%29.safetensors",
     "krea2_nud3": "krea2_nud3.safetensors",
 }
@@ -61,9 +59,6 @@ for asset_id, filename in mirror_files.items():
     assert asset["urls"][0] == mirror_root + filename and asset["nodes"] == [17]
     assert asset["verified_mirror_primary"] and asset["urls"][0] in asset["anonymous_urls"]
     assert "primary_token" not in asset and "requires_token" not in asset
-verite = next(a for a in assets if a["id"] == "useful")
-assert verite["urls"][1] == "https://huggingface.co/f23gg/Krea-2-NSFW-V5/resolve/45263ccb4d3072f48746811edbf7a94faa3ca839/Verite_realism.safetensors"
-assert verite["anonymous_urls"] == verite["urls"][:2]
 replacement = next(a for a in assets if a["id"] == "krea2_nud3")
 assert replacement["destination"] == "loras/krea2_nud3.safetensors" and len(replacement["urls"]) == 1
 assert replacement["bytes"] == 228_587_712
@@ -108,8 +103,14 @@ assert [a["destination"] for a in assets if a["destination"].startswith("gguf/")
 main_loras=next(node["widgets_values"] for node in graph["nodes"] if node["id"]==17)
 assert {"on": False, "lora": PurePosixPath(flyaways["destination"]).name,
         "strength": -0.5, "strengthTwo": None} in main_loras
-expected_added = {"detailer": "Detailer-KREA2.safetensors", "useful": "Verite_realism.safetensors",
-                  "instagram": "instagram_aesthetic_krea2.safetensors", "snof": "snofs_krea_v1_6.safetensors"}
+helper = next(a for a in assets if a["id"] == "helper_slider")
+assert helper["urls"] == ["https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/3b30e6db601bc20d9d359c83868fef753cb47e45/nsfw_helper_slider_loraholic.safetensors"]
+assert helper["destination"] == "loras/nsfw_helper_slider_loraholic.safetensors" and helper["nodes"] == [17]
+assert helper["bytes"] == 14345576 and helper["sha256"] == "0278852130a587a6001a904a890474e3b5c04fcd715c0be62870d2eb2b2279c9"
+assert {"useful", "instagram"}.isdisjoint(a["id"] for a in assets)
+assert all(x not in raw for x in (b"Verite_realism.safetensors", b"instagram_aesthetic_krea2.safetensors"))
+expected_added = {"detailer": "Detailer-KREA2.safetensors", "helper_slider": "nsfw_helper_slider_loraholic.safetensors",
+                  "snof": "snofs_krea_v1_6.safetensors"}
 for asset_id, filename in expected_added.items():
     row = next(a for a in assets if a["id"] == asset_id)
     assert row["destination"] == f"loras/{filename}"

@@ -23,7 +23,7 @@ The optional style stack is node #17. Node #1381 offers Mila for pass 2 at stren
 1. Commit the extracted files to the root of your GitHub repository. Update the existing `.github/workflows/build.yml`, `Dockerfile`, `ci/` and `scripts/` files from this ZIP.
 
    Commit the root `.dockerignore` and `.gitattributes` from this ZIP. The source check rejects the blank ignore file seen in the prior deployment, and Git keeps the ignore file on LF for a stable runtime key. It protects the workflow from line-ending normalization. The source validation checks the workflow file's actual SHA-256 against the expected digest and audit manifest, so equivalent Git rules and byte-identical web uploads pass.
-2. Open **Beyond Reality Elusarca NVFP4 image validation** in GitHub Actions. A push validates the candidate. To publish after validation, use **Run workflow** with **publish_candidate**. Copy the full image reference from `runpod-image-reference.txt` in `beyondreality-published-image-<commit-sha>` into RunPod. The new Container log prints `Model manifest SHA-256` with 29 fixed files (30 enabled with Mila). The browser and runtime evidence gates block publication when a mandatory check fails.
+2. Open **Beyond Reality Elusarca NVFP4 image validation** in GitHub Actions. A push validates the candidate. To publish after validation, use **Run workflow** with **publish_candidate**. Copy the full image reference from `runpod-image-reference.txt` in `beyondreality-published-image-<commit-sha>` into RunPod. The new Container log prints `Model manifest SHA-256` with 28 fixed files (29 enabled with Mila). The browser and runtime evidence gates block publication when a mandatory check fails.
 3. Use the settings below. For a private GHCR image add Registry Auth with a package-read credential for the image. Run the first paid test only after the Linux job passes. Test the saved Instagram preset on the default route before trying the optional paths.
 4. Watch **System** for image pulls/extraction, then **Container** for transfer, hashing and local readiness. Open both public portals and verify an output before treating this image as ready for production.
 
@@ -73,7 +73,7 @@ The runtime exporter uses `compression=zstd,compression-level=10,force-compressi
 
 For a comparison to a prior Elusarca release, set `ELUSARCA_BASELINE_IMAGE` to that release’s mirror-free GHCR digest in the Elusarca repository. CI reports compressed bytes and reused layers.
 
-On a cold host, record the Deploy click, last blob received, image pull complete, container start, latest verified model, both public URLs usable and TEMPLATE READY. For the largest files the Container log reports elapsed time waiting for a range slot and from admission to the first payload byte, including connector wait. Compare a full run with all 30 configured files and Mila’s private access working. A successful build and synthetic browser fixtures establish package compatibility up to those checks. CUDA inference and the five-to-six-minute cold-start timing require a live run. The successful control recorded 3m 53s pull/extraction and 3m 50s from entrypoint to local TEMPLATE READY.
+On a cold host, record the Deploy click, last blob received, image pull complete, container start, latest verified model, both public URLs usable and TEMPLATE READY. For the largest files the Container log reports elapsed time waiting for a range slot and from admission to the first payload byte, including connector wait. Compare a full run with all 29 configured files and Mila’s private access working. A successful build and synthetic browser fixtures establish package compatibility up to those checks. CUDA inference and the five-to-six-minute cold-start timing require a live run. The successful control recorded 3m 53s pull/extraction and 3m 50s from entrypoint to local TEMPLATE READY.
 
 ## Model connection scheduling
 
@@ -82,7 +82,7 @@ The global and per-origin ceilings default to 96 connections. All enabled files 
 | Download order | Fixed files | Fresh ranges |
 | --- | --- | ---: |
 | Default workflow | Turbo NVFP4, Smartphone Slider, Krea text encoder and Wan VAE | 20 |
-| Early optional LoRAs | Original early styling LoRAs | 10 |
+| Early optional LoRAs | Early styling LoRAs, including Helper Slider | 11 |
 | Auto prompting | Qwen3.8-27B GGUF and its vision projector | 12 + 5 |
 | Optional refinement and detail | SAM3.1, skin texture, upscale and detector assets | 14 |
 | Alternate checkpoint | Beyondrealism | 6 |
@@ -100,7 +100,7 @@ Large-file diagnostics report application slot wait, connector queue wait and ad
 
 ## Weight manifest and startup budget
 
-All 29 fixed assets are hash-locked and use Hugging Face as the primary source. Eight LoRAs download from the pinned public LoRA-Stack-Krea2 revision first. Seven match the prior locked sizes and SHA-256 hashes. The eighth, krea2_nud3.safetensors, replaces Bettershi in the optional character tier. Each original CivitAI source remains a fallback for its original file. Verite also has a verified second Hugging Face mirror ahead of its CivitAI sources. The downloader starts from the public mirror immediately when it passes the range probe. If the transfer breaks, a fallback can supply the next unwritten byte. [Pinned Hugging Face mirror](https://huggingface.co/angoorr/LoRA-Stack-Krea2/tree/f9e31f442ab50ac2861191a26b0714b9a23319d0)
+All 28 fixed assets are hash-locked and use Hugging Face as the primary source. Seven LoRAs use pinned revisions of LoRA-Stack-Krea2. The Helper Slider queues with the early optional LoRAs and starts off in node #17. Each original CivitAI source remains a fallback for its original file. The downloader starts from the public mirror immediately when it passes the range probe. If the transfer breaks, a fallback can supply the next unwritten byte. [Pinned Hugging Face mirror](https://huggingface.co/angoorr/LoRA-Stack-Krea2/tree/f9e31f442ab50ac2861191a26b0714b9a23319d0)
 
 | Added file in `models/loras/` | Exact bytes | Source and access |
 | --- | ---: | --- |
@@ -111,13 +111,13 @@ The full paths, source URLs and hashes are in `manifest/assets.lock.json`.
 
 RunPod controls host-level Docker layer extraction. The downloader starts concurrently with both UIs, uses size tiers and the manifest's per-file range caps and logs cumulative bytes and interval MB/s every five seconds. Its default slow threshold is 2 MB/s per active connection averaged over 25 seconds, with bounded retry at the next unwritten byte. Orphaned pieces stay staged through retries, files are published atomically only after verification, and one failed model keeps the ready marker false while healthy services stay available.
 
-Fresh transfers use **86 ranges across 29 fixed files**, plus **two for the 457 MB Mila LoRA**, for **88 total** under the existing 96-connection ceiling. The 48.24 MB Flyaways file uses one range. The optional Depth Anything preprocessor gives up one range and uses three. The Qwen model and projector use twelve and five respectively. Useful, Instagram and SNOF use four, one and six respectively. The exact Flyaways source is Civitai version 3455266, file 3356094. The authenticated download must pass HTTP range, exact size, SHA-256 and Safetensors checks. [Civitai version metadata](https://civitai.com/api/v1/model-versions/3455266)
+Fresh transfers use **82 ranges across 28 fixed files**, plus **two for the 457 MB Mila LoRA**, for **84 total** under the existing 96-connection ceiling. The 48.24 MB Flyaways file uses one range. The optional Depth Anything preprocessor gives up one range and uses three. The Qwen model and projector use twelve and five respectively. The Helper Slider uses one range and SNOF uses six. The exact Flyaways source is Civitai version 3455266, file 3356094. The authenticated download must pass HTTP range, exact size, SHA-256 and Safetensors checks. [Civitai version metadata](https://civitai.com/api/v1/model-versions/3455266)
 
 The four reference files total **16.832 GB**. The local Qwen pair adds **21.149 GB** and reports its own readiness.
 
 The totals describe fresh transfer geometry. A lower environment cap, a still-pending source probe, a cooldown, or a resumed download using its earlier range layout can change how many requests are active at a given moment. The installer preserves the old layout during resume and keeps the actual socket budget enforced. Every range checks HTTP 206 and the exact Content-Range, and the whole file passes SHA-256 and format verification before publication.
 
-The fixed download totals **60.716 GB**. With 457 MB for Mila, budget **61.173 GB** for resident weights. The existing 160 GB container disk setting leaves space for staging, the expanded image and outputs.
+The fixed download totals **60.045 GB**. With 457 MB for Mila, budget **60.502 GB** for resident weights. The existing 160 GB container disk setting leaves space for staging, the expanded image and outputs.
 
 If image pull, verification and browser readiness consume 3 minutes, the remaining 420 seconds need roughly **158 MB/s aggregate** with Mila enabled to finish within ten minutes. That is a budget calculation. The current download and placement rates on a new RunPod host still need measurement.
 
@@ -130,8 +130,7 @@ If image pull, verification and browser readiness consume 3 minutes, the remaini
 | `gguf/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf` | #1292 | 20.2182 | [Primary](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/resolve/993a5971fda8f30dd1b7eb2654792ba4415c7460/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-Q5_K_P.gguf) |
 | `gguf/mmproj-Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-BF16.gguf` | #1292 | 0.9311 | [Primary](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/resolve/993a5971fda8f30dd1b7eb2654792ba4415c7460/mmproj-Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-BF16.gguf) |
 | `loras/Detailer-KREA2.safetensors` | #17 | 0.0115 | [Primary](https://civitai.red/api/download/models/3068874?fileId=2947586) · [Same Civitai file ID](https://civitai.com/api/download/models/3068874?fileId=2947586) |
-| `loras/Verite_realism.safetensors` | #17 | 0.4571 | [Primary](https://civitai.red/api/download/models/3431552?fileId=3327545) · [Same Civitai file ID](https://civitai.com/api/download/models/3431552?fileId=3327545) |
-| `loras/instagram_aesthetic_krea2.safetensors` | #17 | 0.2286 | [Primary](https://civitai.red/api/download/models/3220669?fileId=3102642) · [Same Civitai file ID](https://civitai.com/api/download/models/3220669?fileId=3102642) |
+| `loras/nsfw_helper_slider_loraholic.safetensors` | #17 | 0.0143 | [Pinned Hugging Face source](https://huggingface.co/angoorr/LoRA-Stack-Krea2/blob/3b30e6db601bc20d9d359c83868fef753cb47e45/nsfw_helper_slider_loraholic.safetensors) |
 | `loras/snofs_krea_v1_6.safetensors` | #17 | 1.5624 | [Primary](https://civitai.red/api/download/models/3446779?fileId=3345891) · [Same Civitai file ID](https://civitai.com/api/download/models/3446779?fileId=3345891) |
 | `loras/skindetails_krea2_loraholic.safetensors` | #17 | 0.0072 | [Primary](https://civitai.red/api/download/models/3097834?fileId=2977474) · [Verified alternative](https://huggingface.co/torestinbar/krea2-resources/resolve/294e6cd4efac2129f0691cfbd7dcf5d24845f371/loras/civitai-3097834-9c8537c435fa-skindetails_krea2_loraholic.safetensors) |
 | `loras/real_3d_krea2_loraholic.safetensors` | #17 | 0.0072 | [Primary](https://civitai.red/api/download/models/3066073?fileId=2944732) · [Verified alternative](https://huggingface.co/torestinbar/krea2-resources/resolve/fe7dcddea5950ae89536c252db98306670ada782/loras/civitai-3066073-796e646d078e-real_3d_krea2_loraholic.safetensors) |

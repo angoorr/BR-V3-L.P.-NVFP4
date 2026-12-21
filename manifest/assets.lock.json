@@ -67,32 +67,6 @@
     "verified_mirror_primary": true
   },
   {
-    "bytes": 12820119020,
-    "sha256": "94d92700fc45200ef053895ec5655d4f64a69b924c1efaa457521dfc22bd5e00",
-    "urls": [
-      "https://huggingface.co/dci05049/krea2/resolve/62475043ab2225e968e4c5f1f58a279102cd0302/beyondrealismnsfwkrea2.safetensors"
-    ],
-    "proof": "https://huggingface.co/api/models/dci05049/krea2/revision/main?blobs=true",
-    "probe": {
-      "status": 206,
-      "content_range": "bytes 8-45983/12820119020",
-      "exact": true
-    },
-    "gated": false,
-    "id": "beyond",
-    "max_parallel_ranges": 6,
-    "destination": "diffusion_models/beyondrealismnsfwkrea2.safetensors",
-    "nodes": [
-      1199
-    ],
-    "identity_source": "https://huggingface.co/api/models/dci05049/krea2/revision/main?blobs=true",
-    "source_requested": "https://huggingface.co/dci05049/krea2/resolve/main/beyondrealismnsfwkrea2.safetensors",
-    "anonymous_urls": [
-      "https://huggingface.co/dci05049/krea2/resolve/62475043ab2225e968e4c5f1f58a279102cd0302/beyondrealismnsfwkrea2.safetensors"
-    ],
-    "verified_mirror_primary": true
-  },
-  {
     "bytes": 8875719384,
     "sha256": "36f3ff447ef59201722e8f9ce6020c9819fdcfba6aa2608c4e09b1c0ce114e34",
     "urls": [
@@ -665,23 +639,6 @@
     ],
     "verified_mirror_primary": true,
     "identity_source": "https://huggingface.co/angoorr/LoRA-Stack-Krea2/blob/3b30e6db601bc20d9d359c83868fef753cb47e45/nsfw_helper_slider_loraholic.safetensors",
-    "nodes": [
-      17
-    ]
-  },
-  {
-    "id": "candid_snap_v2",
-    "destination": "loras/candid_snap_krea2_v2.safetensors",
-    "bytes": 234702976,
-    "sha256": "cca51103c5183ecf229df990aad7f4031c63990d1a271e5f774bee53c56f172e",
-    "urls": [
-      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors"
-    ],
-    "anonymous_urls": [
-      "https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors"
-    ],
-    "verified_mirror_primary": true,
-    "identity_source": "https://huggingface.co/angoorr/LoRA-Stack-Krea2/blob/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors",
     "nodes": [
       17
     ]

@@ -81,14 +81,6 @@
   },
   {
     "scope": "root",
-    "id": 1203,
-    "type": "ModelSamplingAuraFlow",
-    "mode": 0,
-    "pack": "ComfyUI",
-    "kind": "backend"
-  },
-  {
-    "scope": "root",
     "id": 1206,
     "type": "CLIPTextEncode",
     "mode": 0,
@@ -109,14 +101,6 @@
     "type": "Krea2ControlLoRALoader",
     "mode": 0,
     "pack": "comfyui-krea2-controlnet",
-    "kind": "backend"
-  },
-  {
-    "scope": "root",
-    "id": 1199,
-    "type": "OTUNetLoaderW8A8",
-    "mode": 0,
-    "pack": "ComfyUI-INT8-Fast",
     "kind": "backend"
   },
   {

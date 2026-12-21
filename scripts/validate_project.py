@@ -12,7 +12,7 @@ def read(relative):
 workflow_path=ROOT/"workflows"/WORKFLOW_NAME
 raw=workflow_path.read_bytes()
 audit=read("manifest/graph-audit.json")[Path(WORKFLOW_NAME).stem]
-expected_sha256="c7e3f643ee99177a3c53a2e7adb963d1f86bfc7940b4d78e62d437d519e80c89"
+expected_sha256="52c14a5a74db71f8159167b15a080501bf54bb3f0897c41a11f044b60e94d7bf"
 actual_sha256=hashlib.sha256(raw).hexdigest()
 if actual_sha256 != expected_sha256 or audit["sha256"] != expected_sha256:
     raise SystemExit(f"Workflow SHA-256 mismatch for workflows/{WORKFLOW_NAME}. "
@@ -21,8 +21,8 @@ if actual_sha256 != expected_sha256 or audit["sha256"] != expected_sha256:
 graph=json.loads(raw)
 scopes=list(stages(graph))
 assert len(scopes)==5
-assert sum(len(g["nodes"]) for g in scopes)==177
-assert sum(len(g["links"]) for g in scopes)==291
+assert sum(len(g["nodes"]) for g in scopes)==175
+assert sum(len(g["links"]) for g in scopes)==290
 topology(graph)
 main_nodes = {node["id"]: node for node in graph["nodes"]}
 assert [node["id"] for node in graph["nodes"] if node["type"] == "ClownsharKSampler_Beta"] == [1059, 1382]
@@ -31,16 +31,13 @@ assert main_nodes[1382]["widgets_values"][:7] == [0.5, "exponential/res_4s_munth
 switches = {n["id"]: n["widgets_values"][0] for n in graph["nodes"] if n["type"] == "PrimitiveBoolean"}
 assert len(switches) == 21
 assert switches[1369] is False
-assert {node for node, enabled in switches.items() if enabled} == {1310, 1339}
+assert {node for node, enabled in switches.items() if enabled} == {1310, 1313, 1339}
 fingerprint={(g.get("name","root"),n["id"],n["type"],n["mode"]) for g in scopes for n in g["nodes"]}
 nodes=read("manifest/nodes.json")
 assert fingerprint=={(n["scope"],n["id"],n["type"],n["mode"]) for n in nodes}
 assets=read("manifest/assets.lock.json")
-assert len(assets)==len({a["destination"] for a in assets})==29
-candid_snap = next(a for a in assets if a["id"] == "candid_snap_v2")
-assert candid_snap["destination"] == "loras/candid_snap_krea2_v2.safetensors" and candid_snap["nodes"] == [17]
-assert candid_snap["bytes"] == 234702976 and candid_snap["sha256"] == "cca51103c5183ecf229df990aad7f4031c63990d1a271e5f774bee53c56f172e"
-assert candid_snap["urls"] == candid_snap["anonymous_urls"] == ["https://huggingface.co/angoorr/LoRA-Stack-Krea2/resolve/8b2f9fe28a8f7e38e2399f340c1d47c34f7c84e5/candid_snap_krea2_v2.safetensors"]
+assert len(assets)==len({a["destination"] for a in assets})==27
+assert sum(a["bytes"] for a in assets) == 47_224_578_600
 prohibited={"breast_size_v2_krea2_loraholic.safetensors","ass_v2_krea2_loraholic.safetensors","k41ajnkv2_000002750.safetensors"}
 assert all(x.encode() not in raw for x in prohibited)
 for a in assets:
@@ -80,13 +77,10 @@ turbo = next(a for a in assets if a["id"] == "turbo")
 assert turbo["bytes"] == 7_673_668_448 and turbo["parallel_ranges"] == 8
 assert turbo["sha256"] == "61527003b2d537055494d01bc8efe51d6e86e64192ba23e3721a5647231fe394"
 flyaways=next(a for a in assets if a["id"]=="flyaways")
-beyond=next(a for a in assets if a["id"]=="beyond")
-assert {"klein", "fclip", "fvae", "lcs", "samsung", "i2i", "hires"}.isdisjoint(a["id"] for a in assets)
-loader=next(n for n in graph["nodes"] if n["id"]==1199)
-assert PurePosixPath(beyond["destination"]).name == loader["widgets_values"][0] == loader["widgets_values_named"]["unet_name"]
-assert loader["widgets_values"][0] == "beyondrealismnsfwkrea2.safetensors"
-assert b"Beyondrealism2.safetensors" not in raw
-assert loader["widgets_values"][0] == PurePosixPath(beyond["urls"][0]).name
+assert {"beyond", "klein", "fclip", "fvae", "lcs", "samsung", "i2i", "hires"}.isdisjoint(a["id"] for a in assets)
+assert {1199, 1203}.isdisjoint(main_nodes)
+assert {a["id"] for a in assets if a["destination"].startswith("diffusion_models/")} == {"turbo"}
+assert b"beyondrealism" not in raw.lower()
 for name in ("flux-2-klein-9b", "flux2-vae", "Samsung_fluxklein9b", "TextEncodeEditAdvanced",
              "Qwen3.6-27B-Q4_K_M.gguf", "mmproj-Qwen3.6-27B-BF16.gguf",
              'Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf', 'mmproj-Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-f16.gguf', 'rawgirlKrea2INT8_v10.safetensors'):
@@ -172,4 +166,4 @@ actual_context_excludes = {line.strip() for line in (ROOT / ".dockerignore").rea
                            if line.strip() and not line.lstrip().startswith("#")}
 assert actual_context_excludes == required_context_excludes, "Restore the release ZIP's root .dockerignore"
 
-print("Verified friendly workflow, 177 nodes, 291 links, raw iPhone defaults and package structure.")
+print("Verified workflow, 175 nodes, 290 links, 27 fixed downloads and package structure.")

@@ -566,58 +566,6 @@
       "bgcolor": "#000"
     },
     {
-      "id": 1203,
-      "type": "ModelSamplingAuraFlow",
-      "pos": [
-        3831.5350014374576,
-        2507.5948955948697
-      ],
-      "size": [
-        288.39024650050067,
-        58
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 57,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 2803
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            2802,
-            3187
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.26.2",
-        "Node name for S&R": "ModelSamplingAuraFlow",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "input_ue_unconnectable": {},
-          "version": "7.6"
-        }
-      },
-      "widgets_values": [
-        6
-      ],
-      "widgets_values_named": {
-        "shift": 6
-      },
-      "color": "#222",
-      "bgcolor": "#000"
-    },
-    {
       "id": 1206,
       "type": "CLIPTextEncode",
       "pos": [
@@ -793,66 +741,6 @@
       "widgets_values_named": {
         "lora_name": "depth-control-lora.safetensors",
         "strength": 0.95
-      },
-      "color": "#222",
-      "bgcolor": "#000"
-    },
-    {
-      "id": 1199,
-      "type": "OTUNetLoaderW8A8",
-      "pos": [
-        3831.5350014374576,
-        1950
-      ],
-      "size": [
-        368.6879987006929,
-        178
-      ],
-      "flags": {},
-      "order": 3,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pre_lora",
-          "shape": 7,
-          "type": "PRE_LORA",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            2800
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
-        "ver": "1.0.0",
-        "Node name for S&R": "OTUNetLoaderW8A8",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "input_ue_unconnectable": {},
-          "version": "7.6"
-        }
-      },
-      "widgets_values": [
-        "beyondrealismnsfwkrea2.safetensors",
-        "default",
-        "krea2",
-        false,
-        true,
-        "Stochastic"
-      ],
-      "widgets_values_named": {
-        "unet_name": "beyondrealismnsfwkrea2.safetensors",
-        "weight_dtype": "default",
-        "model_type": "krea2",
-        "on_the_fly_quantization": false,
-        "enable_convrot": true,
-        "lora_mode": "Stochastic"
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -1606,7 +1494,8 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            2803
+            2802,
+            3187
           ]
         },
         {
@@ -3109,7 +2998,8 @@
           "type": "MODEL",
           "links": [
             3287,
-            3288
+            3288,
+            2800
           ]
         }
       ],
@@ -5313,7 +5203,7 @@
         "Node name for S&R": "PrimitiveBoolean"
       },
       "widgets_values": [
-        false
+        true
       ]
     },
     {
@@ -6814,7 +6704,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "11 ON = share local prompt from the Qwen workspace (or manual text if 01 OFF). 11 OFF = use the separate text box below. Main Krea2 LoRA rows do not automatically apply to this separate loader."
+        "14 ON uses the same Turbo NVFP4 checkpoint with depth guidance from Photo B. 11 starts ON and shares the final prompt from the Qwen workspace. Turn on 01 for Qwen and 02 to use Photo A as inspiration. 11 OFF uses the separate text box. The depth branch has its own LoRA stack."
       ]
     },
     {
@@ -6982,7 +6872,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# What each switch changes\n\n**Prompt controls**\n- **01 Auto prompt** uses the local Qwen model to write the prompt. OFF uses your own text.\n- **02 Use inspiration photo** gives Qwen photo A to describe. OFF uses your text idea. Photo A guides the words only.\n- **03 Apply written edits** adds your written changes when Qwen is using photo A. OFF asks Qwen for the photo description alone.\n- **04 Batch inspiration** uses the batch queue instead of the single photo A. It applies when 01 and 02 are ON.\n\n**Main Krea2 route (14 OFF)**\n- **07 Tiled VAE decode** converts the generated image in tiles to reduce peak GPU memory. It can take longer and may show seams.\n- **08 Main face / skin detail** reworks the selected areas, such as the face. It can change texture or soften the candid look. Hair is controlled separately inside the detailer.\n- **09 Main eye detail** reworks detected eye areas. It can sharpen eyes or alter their appearance. It uses its eye detector and SAM weights.\n\n**Depth Control route (14 ON)**\n- **10 ControlNet SageAttention** changes the attention implementation for this route. It mainly affects speed and GPU memory.\n- **11 Use local prompt for ControlNet** shares the prompt from the main prompt controls. OFF uses the separate ControlNet text box.\n- **12 ControlNet face / skin detail** reworks selected regions on the Depth Control result.\n- **13 ControlNet eye detail** reworks detected eye areas on the Depth Control result.\n- **14 ControlNet** uses photo B's depth to guide the scene and switches to the Beyondrealism checkpoint and its separate LoRA stack. OFF uses the main RawGirl route. The three internal image switches follow 14 for the base, face and eye stages.\n\n**Refinement and final effects**\n- **16 Skin texture detailer** applies the selected skin-texture finish after either route. Its impact depends on the detailer's strength. It uses SAM3 and the texture model.\n- **17 FameGrid color finish** changes the final colors and tones using that node's saved settings.\n- **18 Realism Injector** adds the simulated capture imperfections enabled inside that node.\n- **19 CRT effects** adds the CRT suite's enabled processing. It can give the image a screen-like finish.\n- **20 Camera look** applies the saved camera-style processing. It is part of the default iPhone look.\n- **21 ISO grain** adds the saved ISO 200 noise texture. It is part of the default look.\n- **22 MoreJPEG** adds the saved JPEG compression look. The final JPG saver still runs with 22 OFF.\n- **23 Master post effects** enables the 17–22 chain. OFF skips that chain, with 16 still available separately.\n\nThe three internal prompt switches follow 01–03. Switch 15 was the removed second pass. The three new optional LoRAs are in the main stack and start OFF. Keep 05 OFF for the FP8 preset to use the standard loader. Mila and Flyaways are enabled. Try Detailer-KREA2 by itself if you want extra detail. Describe the real light, fabrics, surroundings and small imperfections in the scene. Ask for a sharp background when it matches the reference. Qwen selects the Q5_K_P GGUF and loads the matching BF16 projector from the same folder for photo prompts.\n\nColor Correct applies -15 saturation at the end when 23 is ON. Set it to -20 for a stronger effect."
+        "# What each switch changes\n\n**Prompt controls**\n- **01 Auto prompt** uses the local Qwen model to write the prompt. OFF uses your own text.\n- **02 Use inspiration photo** gives Qwen photo A to describe. OFF uses your text idea. Photo A guides the words only.\n- **03 Apply written edits** adds your written changes when Qwen is using photo A. OFF asks Qwen for the photo description alone.\n- **04 Batch inspiration** uses the batch queue instead of the single photo A. It applies when 01 and 02 are ON.\n\n**Main Krea2 route (14 OFF)**\n- **07 Tiled VAE decode** converts the generated image in tiles to reduce peak GPU memory. It can take longer and may show seams.\n- **08 Main face / skin detail** reworks the selected areas, such as the face. It can change texture or soften the candid look. Hair is controlled separately inside the detailer.\n- **09 Main eye detail** reworks detected eye areas. It can sharpen eyes or alter their appearance. It uses its eye detector and SAM weights.\n\n**Depth Control route (14 ON)**\n- **10 ControlNet SageAttention** changes the attention implementation for this route. It mainly affects speed and GPU memory.\n- **11 Use local prompt for ControlNet** starts ON and shares the final prompt from the main prompt controls. OFF uses the separate ControlNet text box.\n- **12 ControlNet face / skin detail** reworks selected regions on the Depth Control result.\n- **13 ControlNet eye detail** reworks detected eye areas on the Depth Control result.\n- **14 ControlNet** uses Photo B's depth to guide the scene with the shared Turbo NVFP4 checkpoint and the depth branch's own LoRA stack. OFF uses the usual two-pass route. The three internal image switches follow 14 for the base, face and eye stages.\n\n**Refinement and final effects**\n- **16 Skin texture detailer** applies the selected skin-texture finish after either route. Its impact depends on the detailer's strength. It uses SAM3 and the texture model.\n- **17 FameGrid color finish** changes the final colors and tones using that node's saved settings.\n- **18 Realism Injector** adds the simulated capture imperfections enabled inside that node.\n- **19 CRT effects** adds the CRT suite's enabled processing. It can give the image a screen-like finish.\n- **20 Camera look** applies the saved camera-style processing. It is part of the default iPhone look.\n- **21 ISO grain** adds the saved ISO 200 noise texture. It is part of the default look.\n- **22 MoreJPEG** adds the saved JPEG compression look. The final JPG saver still runs with 22 OFF.\n- **23 Master post effects** enables the 17–22 chain. OFF skips that chain, with 16 still available separately.\n\nThe three internal prompt switches follow 01–03. Switch 15 was the removed second pass. The three new optional LoRAs are in the main stack and start OFF. Keep 05 OFF for the FP8 preset to use the standard loader. Mila and Flyaways are enabled. Try Detailer-KREA2 by itself if you want extra detail. Describe the real light, fabrics, surroundings and small imperfections in the scene. Ask for a sharp background when it matches the reference. Qwen selects the Q5_K_P GGUF and loads the matching BF16 projector from the same folder for photo prompts.\n\nColor Correct applies -15 saturation at the end when 23 is ON. Set it to -20 for a stronger effect."
       ]
     },
     {
@@ -7765,7 +7655,7 @@
     ],
     [
       2800,
-      1199,
+      1236,
       0,
       1202,
       0,
@@ -7781,17 +7671,9 @@
     ],
     [
       2802,
-      1203,
-      0,
-      1204,
-      0,
-      "MODEL"
-    ],
-    [
-      2803,
       1202,
       0,
-      1203,
+      1204,
       0,
       "MODEL"
     ],
@@ -8133,7 +8015,7 @@
     ],
     [
       3187,
-      1203,
+      1202,
       0,
       1311,
       0,
